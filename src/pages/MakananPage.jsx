@@ -4,7 +4,11 @@ import RecipeGrid from '../components/makanan/RecipeGrid';
 import SearchBar from '../components/navbar/SearchBar';
 import Pagination from '../components/navbar/Pagination';
 
-export default function MakananPage({ onOpenDetail }) {
+export default function MakananPage({
+  onOpenDetail = () => {},
+  onToggleFavorite = () => {},
+  favoritesMap = new Map(),
+}) {
   const [searchQuery, setSearchQuery] = useState('');
   const [filteredRecipes, setFilteredRecipes] = useState([]);
 
@@ -69,10 +73,8 @@ export default function MakananPage({ onOpenDetail }) {
             Tidak ada resep untuk kata kunci <span className="font-medium">"{searchQuery}"</span>
           </p>
         ) : (
-          <RecipeGrid 
-            recipes={displayedRecipes} 
-            onOpenDetail={onOpenDetail} // ✅ kirim ke RecipeGrid agar bisa buka DetailPage
-          />
+          <RecipeGrid recipes={displayedRecipes} onOpenDetail={onOpenDetail} onToggleFavorite={onToggleFavorite} favoritesMap={favoritesMap} category="makanan" />
+
         )}
 
         {/* 🔢 Pagination */}

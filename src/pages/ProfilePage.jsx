@@ -15,14 +15,14 @@ import React, { useEffect, useState } from "react";
 export default function ProfilePage() {
   const kelompok = {
     judul: "Kelompok Praktikum 5",
-    mataKuliah: "Praktikum Pemrograman Perangkat Bergerak",
+    mataKuliah: "Praktikum Pemrograman Angkatangkat Bergerak",
     semester: "2025 / Genap",
-    dosen: "Modul 5",
+    Modul: "Modul 5",
     anggota: [
-      { nama: "Farhan Nasrullah", nim: "21120123120039", peran: "2023" },
-      { nama: "Caesar Deva Irfan Putra", nim: "202310002", peran: "2023" },
-      { nama: "Rahmadian Setyo Purnomo", nim: "202310003", peran: "2023" },
-      { nama: "Syahbana Hatab", nim: "202310004", peran: "2023" },
+      { nama: "Farhan Nasrullah", nim: "21120123120039", Angkatan: "2023" },
+      { nama: "Caesar Deva Irfan Putra", nim: "202310002", Angkatan: "2023" },
+      { nama: "Rahmadian Setyo Purnomo", nim: "202310003", Angkatan: "2023" },
+      { nama: "Syahbana Hatab", nim: "202310004", Angkatan: "2023" },
     ],
   };
 
@@ -131,7 +131,7 @@ export default function ProfilePage() {
                     {kelompok.semester}
                   </span>
                   <span className="px-2 py-1 text-xs bg-slate-50 text-slate-700 rounded-full">
-                    Dosen: {kelompok.dosen}
+                    Modul: {kelompok.Modul}
                   </span>
                   <span className="px-2 py-1 text-xs bg-green-50 text-green-700 rounded-full">
                     {kelompok.anggota.length} Anggota
@@ -156,7 +156,7 @@ export default function ProfilePage() {
           >
             <div className="flex items-center justify-between mb-4">
               <h3 className="text-lg font-semibold text-slate-900">Daftar Anggota</h3>
-              <div className="text-sm text-slate-500">Urut berdasarkan peran</div>
+              <div className="text-sm text-slate-500">Urut berdasarkan Angkatan</div>
             </div>
 
             <div className="space-y-3">
@@ -203,11 +203,11 @@ export default function ProfilePage() {
                     </div>
 
                     <div className="flex items-center gap-4">
-                      <div className="text-sm text-slate-600">{m.peran}</div>
+                      <div className="text-sm text-slate-600">{m.Angkatan}</div>
                       <button
                         type="button"
                         className="text-xs px-2 py-1 rounded-md border border-slate-100 bg-slate-50 text-slate-700 hover:bg-slate-100 transition"
-                        onClick={() => alert(`${m.nama}\nNIM: ${m.nim}\nPeran: ${m.peran}`)}
+                        onClick={() => alert(`${m.nama}\nNIM: ${m.nim}\nAngkatan: ${m.Angkatan}`)}
                         aria-label={`Lihat detail ${m.nama}`}
                       >
                         Detail
@@ -227,7 +227,7 @@ export default function ProfilePage() {
                       <th className="px-4 py-2 text-slate-600">No</th>
                       <th className="px-4 py-2 text-slate-600">Nama</th>
                       <th className="px-4 py-2 text-slate-600">NIM</th>
-                      <th className="px-4 py-2 text-slate-600">Peran</th>
+                      <th className="px-4 py-2 text-slate-600">Angkatan</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -236,7 +236,7 @@ export default function ProfilePage() {
                         <td className="px-4 py-3">{i + 1}</td>
                         <td className="px-4 py-3">{m.nama}</td>
                         <td className="px-4 py-3">{m.nim}</td>
-                        <td className="px-4 py-3">{m.peran}</td>
+                        <td className="px-4 py-3">{m.Angkatan}</td>
                       </tr>
                     ))}
                   </tbody>

@@ -5,7 +5,11 @@ import RecipeGrid from '../components/minuman/RecipeGrid';
 import SearchBar from '../components/navbar/SearchBar';
 import Pagination from '../components/navbar/Pagination';
 
-export default function MinumanPage({ onOpenDetail }) { // ✅ cuma tambahkan ini
+export default function MinumanPage({
+  onOpenDetail = () => {},
+  onToggleFavorite = () => {},
+  favoritesMap = new Map(),
+}) { // ✅ cuma tambahkan ini
   const [searchQuery, setSearchQuery] = useState('');
   const [filteredRecipes, setFilteredRecipes] = useState([]);
 
@@ -61,10 +65,8 @@ export default function MinumanPage({ onOpenDetail }) { // ✅ cuma tambahkan in
             Tidak ada resep untuk kata kunci <span className="font-medium">"{searchQuery}"</span>
           </p>
         ) : (
-          <RecipeGrid 
-            recipes={displayedRecipes} 
-            onOpenDetail={onOpenDetail} // ✅ cuma tambah ini
-          />
+          <RecipeGrid recipes={displayedRecipes} onOpenDetail={onOpenDetail} onToggleFavorite={onToggleFavorite} favoritesMap={favoritesMap} category="minuman" />
+
         )}
 
         <Pagination
