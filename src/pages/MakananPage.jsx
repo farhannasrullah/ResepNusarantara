@@ -3,14 +3,20 @@ import { useState, useEffect, useMemo } from 'react';
 import { ResepMakanan } from '../data/makanan';
 import RecipeGrid from '../components/makanan/RecipeGrid';
 import SearchBar from '../components/navbar/SearchBar';
+import Pagination from '../components/navbar/Pagination';
 
 export default function MakananPage() {
   const [searchQuery, setSearchQuery] = useState('');
   const [filteredRecipes, setFilteredRecipes] = useState([]);
 
-  // buat array stabil dari data resep (agar tidak berubah setiap render)
+  // pagination
+  const itemsPerPage = 3;
+  const [currentPage, setCurrentPage] = useState(1);
+
+  // stable list of all makanan
   const allMakanan = useMemo(() => Object.values(ResepMakanan.resep || {}), []);
 
+  // filtering logic (case-insensitive)
   useEffect(() => {
     const q = searchQuery.trim().toLowerCase();
 
@@ -21,17 +27,30 @@ export default function MakananPage() {
 
     const filtered = allMakanan.filter((recipe) => {
       const name = (recipe.name || recipe.title || '').toString().toLowerCase();
-      // jika mau include bahan/desc: const extra = (recipe.ingredients || []).join(' ').toLowerCase();
+      // jika mau include other fields: description/ingredients -> gabungkan di sini
       return name.includes(q);
     });
 
     setFilteredRecipes(filtered);
   }, [searchQuery, allMakanan]);
 
-  // inisialisasi saat pertama kali mount (agar langsung tampil semua)
+  // reset page ketika hasil filter berubah (mis. user cari atau clear search)
   useEffect(() => {
-    setFilteredRecipes(allMakanan);
-  }, [allMakanan]);
+    setCurrentPage(1);
+  }, [filteredRecipes]);
+
+  const totalPages = Math.max(1, Math.ceil(filteredRecipes.length / itemsPerPage));
+
+  // clamp currentPage agar tetap valid jika totalPages mengecil
+  useEffect(() => {
+    if (currentPage > totalPages) setCurrentPage(totalPages);
+  }, [currentPage, totalPages]);
+
+  // slice recipes sesuai halaman
+  const displayedRecipes = useMemo(() => {
+    const start = (currentPage - 1) * itemsPerPage;
+    return filteredRecipes.slice(start, start + itemsPerPage);
+  }, [filteredRecipes, currentPage]);
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-indigo-50 pb-20 md:pb-8">
@@ -40,13 +59,21 @@ export default function MakananPage() {
 
         <SearchBar value={searchQuery} onChange={setSearchQuery} placeholder="Cari nama resep makanan..." />
 
-        {filteredRecipes.length === 0 ? (
+        {displayedRecipes.length === 0 ? (
           <p className="text-center text-gray-600 mt-8">
             Tidak ada resep untuk kata kunci <span className="font-medium">"{searchQuery}"</span>
           </p>
         ) : (
-          <RecipeGrid recipes={filteredRecipes} />
+          <RecipeGrid recipes={displayedRecipes} />
         )}
+
+        {/* Pagination */}
+        <Pagination
+          currentPage={currentPage}
+          totalPages={totalPages}
+          onPrev={() => setCurrentPage((p) => Math.max(1, p - 1))}
+          onNext={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
+        />
       </main>
     </div>
   );
